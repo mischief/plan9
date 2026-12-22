@@ -1,0 +1,6 @@
+</$objtype/mkfile
+
+TARG=rms
+OFILES=main.$O fft.$O
+
+</sys/src/cmd/mkone
