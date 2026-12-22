@@ -13,7 +13,7 @@ servertest:V:	$O.out
 		rfork ne
 		rm -f /srv/agar
 		unmount /n/agar >[2]/dev/null || status=''
-		broke|grep 6.out|rc
+		broke|grep $O.out|rc
 		kill $O.out|rc
 		$O.out -d
 		#srv tcp!$sysname!19000 agar /n/agar

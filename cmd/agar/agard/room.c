@@ -142,7 +142,7 @@ roomproc(void *v)
 
 	threadsetname("roomproc #%s", r->name);
 
-	tick = timerchan(250, r->name);
+	tick = timerchan(1000/20, r->name);
 
 	Alt alts[] = {
 	{ tick,		&dt,	CHANRCV },
@@ -181,9 +181,9 @@ roomproc(void *v)
 					/* id cell newx newy mass color isfood */
 
 					roombcast(r, "update -i %lud -n %q -c %d -x %5.2f -y %5.2f "
-						"-X %5.2f -Y %5.2f -m %d -v 0x%lux -f %d",
+						"-X %5.2f -Y %5.2f -m %d -v 0x%lux -f %d -s %5.2f",
 						cl->id, pl->name, 0, cell->pos.x, cell->pos.y,
-						pl->target.x, pl->target.y, cell->mass, cell->color, cell->isfood);
+						pl->target.x, pl->target.y, cell->mass, cell->color, cell->isfood, cell->speed);
 				}
 
 				qunlock(cl);
@@ -191,8 +191,8 @@ roomproc(void *v)
 
 			}
 
-			/* add a food */
-			if(r->nfood < r->maxfood && nrand(5) == 0){
+			/* add a food, about once a second */
+			if(r->nfood < r->maxfood && nrand(20) == 0){
 				r->nfood++;
 				cell = mkfood();
 				avlinsert(&r->food, cell);

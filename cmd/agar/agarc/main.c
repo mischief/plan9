@@ -108,13 +108,15 @@ cmdupdate(int argc, char *argv[])
 	char *a, *name;
 	ulong id, color;
 	int cell, mass, isfood;
+	double speed;
 	Point3 pt, target;
 	Player *pl;
 	Cell *c;
 
 	name = nil;
 	id = color = 0;
-	cell  = mass = 0;
+	cell = mass = isfood = 0;
+	speed = 0.0;
 	pt = ZP3;
 	target = pt;
 
@@ -179,6 +181,13 @@ cmdupdate(int argc, char *argv[])
 			return;
 		}
 		break;
+	case 's':
+		a = ARGF();
+		if(!parsedouble(a, &speed) || speed <= 0.0){
+			fprint(2, "bad update speed %s\n", a);
+			return;
+		}
+		break;
 	}ARGEND
 
 	DBG fprint(2, "update args: %lud %d %5.2f,%5.2f %5.2f,%5.2f %d 0x%08lux, %d\n",
@@ -205,6 +214,9 @@ cmdupdate(int argc, char *argv[])
 
 	if(color != 0)
 		c->color = color;
+
+	if(speed != 0.0)
+		c->speed = speed;
 
 	c->isfood = isfood;
 
@@ -369,6 +381,7 @@ colorget(ulong color)
 
 	if((img = lookupkey(colormap, color)) == nil){
 		img = allocimagemix(display, color, color);
+		assert(img != nil);
 		insertkey(colormap, color, img);
 	}
 
@@ -496,6 +509,8 @@ threadmain(int argc, char *argv[])
 		usage();
 	}ARGEND
 
+	quotefmtinstall();
+
 	rfork(RFNOTEG);
 
 	srvfd = dial(netmkaddr(server, "tcp", "19000"), nil, nil, nil);
@@ -527,7 +542,7 @@ threadmain(int argc, char *argv[])
 	if((kc = initkeyboard(nil)) == nil)
 		sysfatal("initkeyboard: %r");
 
-	timerc = timerchan(25, server);
+	timerc = timerchan(1000/20, server);
 	eventc = chancreate(sizeof(char*), 100);
 	proccreate(eventproc, nil, 8192);
 
