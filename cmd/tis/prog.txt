@@ -1,0 +1,5 @@
+# a test program.
+MOV -999, ACC
+L: ADD LEFT
+JLZ L
+MOV ACC, RIGHT

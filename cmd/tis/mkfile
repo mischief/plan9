@@ -1,0 +1,7 @@
+</$objtype/mkfile
+
+TARGET=tis
+OFILES=tis.$O y.tab.$O test.$O
+YFILES=as.y
+
+</sys/src/cmd/mkone
