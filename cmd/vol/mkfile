@@ -1,0 +1,6 @@
+</$objtype/mkfile
+
+TARG=vol
+OFILES=main.$O
+
+</sys/src/cmd/mkone
