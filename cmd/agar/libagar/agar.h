@@ -48,6 +48,7 @@ int	mass2radius(int);
 
 void	ptdist(Point3 a, Point3 b, double *dist, double *rad);
 
+int	eqpt3(Point3, Point3);
 Point3	pttopt3(Point);
 Point	pt3topt(Point3);
 

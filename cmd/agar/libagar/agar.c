@@ -77,12 +77,12 @@ pmove(Player *pl, double dt)
 		dx = (tx / dist) * c->speed;
 
 		p = (Point3){dx, dy, 0, 0};
-		p = add3(c->pos, p);
+		p = addpt3(c->pos, p);
 */
 		//p = lerp3(c->pos, pl->target, 1 - pow(0.25, dt));
-		p = sub3(pl->target, c->pos);
-		unit = unit3(p);
-		p = add3(c->pos, mul3(unit, c->speed * dt));
+		p = subpt3(pl->target, c->pos);
+		unit = normvec3(p);
+		p = addpt3(c->pos, mulpt3(unit, c->speed * dt));
 
 		DBG print("dx %5.2f dy %5.2f newpos %5.2f,%5.2f\n", dx, dy, p.x, p.y);
 
@@ -150,6 +150,12 @@ ptdist(Point3 a, Point3 b, double *dist, double *rad)
 
 	if(rad)
 		*rad = atan2(dy, dx);
+}
+
+int
+eqpt3(Point3 a, Point3 b)
+{
+	return a.x == b.x && a.y == b.y && a.z == b.z && a.w == b.w;
 }
 
 Point3

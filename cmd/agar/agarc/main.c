@@ -435,9 +435,9 @@ plerp(double dt)
 			if(dist <= 5.0)
 				continue;
 
-			p = sub3(pl->target, c->pos);
-			p = unit3(p);
-			c->pos = add3(c->pos, mul3(p, c->speed * dt));
+			p = subpt3(pl->target, c->pos);
+			p = normvec3(p);
+			c->pos = addpt3(c->pos, mulpt3(p, c->speed * dt));
 		}
 	}
 }

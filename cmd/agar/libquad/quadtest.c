@@ -190,7 +190,7 @@ step(double dt)
 	for(i = 0; i < nblobs; i++){
 		b = blobs[i];
 
-		b->pos = add3(b->pos, mul3(b->vel, dt));
+		b->pos = addpt3(b->pos, mulpt3(b->vel, dt));
 
 		/* bounce back */
 		if(b->pos.x < 0 || b->pos.x > 500)
