@@ -1,0 +1,40 @@
+</$objtype/mkfile
+
+ETARG=\
+	echoctl\
+	echofs
+
+EPROGS=${ETARG:%=$O.%}
+
+P=girzu qio ctl ctlfs
+
+none:VQ:
+	echo usage: mk all, install, uninstall, clean, nuke, test or examples
+
+%.$O:	%.c
+	$CC $CFLAGS $stem.c
+
+$O.%:	%.$O $OFILES $LIB
+	$LD $LDFLAGS -o $target $stem.$O
+
+&.dirs:V:
+	for (i in $P) @{
+		cd lib$i
+		mk $MKFLAGS $stem
+	}
+
+install:V:	install.dirs
+
+uninstall:V:	uninstall.dirs
+
+all:V:	all.dirs
+
+clean:V:	clean.dirs
+	rm -f *.[$OS] [$OS].*
+
+nuke:V:	nuke.dirs
+	rm -f *.[$OS] [$OS].* *.acid
+
+examples:V: $EPROGS
+
+test:V:	test.dirs

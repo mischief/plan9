@@ -1,0 +1,32 @@
+</$objtype/mkfile
+
+LIB=/$objtype/lib/lib$P.a
+CFILES=`{ls *.c >[2]/dev/null | grep -v _test.c}
+OFILES=${CFILES:%.c=%.$O}
+HFILES=$P.h
+
+TESTCFILES=`{ls *_test.c >[2]/dev/null}
+TESTOFILES=${TESTCFILES:%.c=%.$O}
+TESTBIN=${TESTOFILES:%.$O=$O.%}
+
+ACIDFILES=`{ls *.acid >[2]/dev/null}
+
+CLEANFILES=$TESTBIN $ACIDFILES
+
+</sys/src/cmd/mksyslib
+
+$O.%:	%.$O $LIB
+	$LD $LDFLAGS -o $target $prereq
+
+install:V:	$LIB $HFILES
+	cp $HFILES /sys/include/
+
+uninstall:V:
+	rm -f $LIB /sys/include/^$HFILES
+
+test:VQ:	$TESTBIN
+	for(t in $TESTBIN) @{
+		rfork ne
+		echo $t ...
+		$t
+	}
