@@ -1,0 +1,7 @@
+</$objtype/mkfile
+
+TARG=speedlimit
+OFILES=speedlimit.$O
+BIN=/$objtype/bin
+
+</sys/src/cmd/mkone
