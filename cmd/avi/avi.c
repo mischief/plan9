@@ -100,7 +100,8 @@ threadmain(int argc, char *argv[])
 		avidump(avi);
 
 	/* we only support a MJPG stream and 16 bit stereo PCM @ 44100hz. */
-	if(memcmp(avi->stream[0].handler, "MJPG", 4) != 0)
+	if(memcmp(avi->stream[0].handler, "MJPG", 4) != 0 &&
+		memcmp(avi->stream[0].handler, "mjpg", 4) != 0)
 		sysfatal("expected MJPG video, got '%.4s'", avi->stream[0].handler);
 	if(memcmp(avi->stream[1].handler, "\x1\0\0\0", 4) != 0)
 		sysfatal("expected 16-bit 2 channel PCM audio stream @ 44100hz, got '%.4s'", avi->stream[1].handler);

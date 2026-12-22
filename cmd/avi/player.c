@@ -191,10 +191,11 @@ playerevent(AVIPlayer *p)
 {
 	long idx;
 	Rune r;
+	Mouse m;
 
 	enum { MOUSE, RESIZE, KEYBOARD, END };
 	Alt alts[] = {
-	[MOUSE]		{ p->mouse->c,			&p->mouse->Mouse,	CHANRCV },
+	[MOUSE]		{ p->mouse->c,			&m,		CHANRCV },
 	[RESIZE]	{ p->mouse->resizec,	nil,				CHANRCV },
 	[KEYBOARD]	{ p->keyboard->c,		&r,					CHANRCV },
 	[END]		{ nil,					nil,				CHANNOBLK },
