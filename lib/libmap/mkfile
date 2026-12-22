@@ -1,0 +1,34 @@
+</$objtype/mkfile
+
+P=map
+
+LIB=lib$P.$O.a
+OFILES=$P.$O
+HFILES=/sys/include/$P.h
+
+</sys/src/cmd/mksyslib
+
+install:V:	$LIB
+	cp $LIB /$objtype/lib/lib$P.a
+	cp $P.h /sys/include/$P.h
+
+uninstall:V:
+	rm -f /$objtype/lib/lib$P.a /sys/include/$P.h
+
+nuke:V:
+	mk uninstall
+
+clean:V:
+	@{ cd test; mk $target }
+	rm -f *.[$OS] [$OS].out $LIB
+
+test:QV:
+	@{
+		cd test
+		mk clean
+		mk all
+		for(t in $O.map*){
+			echo $t...
+			./$t
+		}
+	}
