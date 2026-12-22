@@ -1,0 +1,16 @@
+</$objtype/mkfile
+
+TARG=hermes
+BIN=/$objtype/bin
+
+$O.hermes:	channel.$O client.$O handler.$O hash.$O hermes.$O msg.$O
+channel.$O:	hash.h client.h channel.h
+client.$O:	hash.h client.h channel.h hermes.h
+handler.$O:	hash.h client.h channel.h hermes.h msg.h handler.h
+hash.$O:	hash.h
+hermes.$O:	hash.h client.h channel.h hermes.h msg.h handler.h 
+msg.$O:		msg.h
+
+$O.test: test.$O hash.$O
+
+</sys/src/cmd/mkmany
