@@ -1,0 +1,16 @@
+</$objtype/mkfile
+
+INCDIR=-I../basic
+
+<../../mkfile.inc
+
+LIB=libcore.$O.a
+TESTLIB=../basic/libbasic.$O.a
+
+OFILES=\
+	manager.$O\
+	ctlfs.$O\
+	service.$O\
+	unit.$O
+
+<../../mkfile.lib

@@ -1,0 +1,19 @@
+</$objtype/mkfile
+
+INCDIR=-I../basic -I../core
+
+<../../mkfile.inc
+
+TARG=procctl
+OFILES=\
+	main.$O
+
+LIB=\
+	../core/libcore.$O.a\
+	../basic/libbasic.$O.a
+
+</sys/src/cmd/mkone
+<|../../headerdeps.rc
+
+test:VQ:
+	

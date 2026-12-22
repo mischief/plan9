@@ -1,0 +1,11 @@
+#!/bin/rc
+
+testc=`{echo *_test.c | tr ' ' '
+'}
+
+for(c in $testc){
+		test_obj=`{echo $c | sed -e 's/\.c$/\.$O/g'}
+		obj=`{echo $c | sed -e 's/\.c$/\.$O/g' -e 's/_test//g'}
+		bin=`{echo $c | sed -e 's/\.c$//g' -e 's/^/$O\./g'}
+		echo $bin:	$test_obj $obj
+}

@@ -1,0 +1,14 @@
+</$objtype/mkfile
+<../../mkfile.inc
+
+LIB=libbasic.$O.a
+
+OFILES=\
+	exec.$O\
+	fd.$O\
+	fragment.$O\
+	hashmap.$O\
+	log.$O\
+	path.$O
+
+<../../mkfile.lib

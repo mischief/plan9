@@ -1,0 +1,19 @@
+TESTCFILES=`{ls *_test.c}
+TESTOFILES=${TESTCFILES:%.c=%.$O}
+TESTBIN=${TESTOFILES:%.$O=$O.%}
+
+CLEANFILES=$TESTBIN
+
+</sys/src/cmd/mklib
+<|../../headerdeps.rc
+<|../../testdeps.rc
+
+$O.%:	%.$O $OFILES $LIB $TESTLIB
+	$LD $LDFLAGS -o $target $prereq
+
+test:VQ:
+	for(i in $TESTBIN) @{
+		mk $i
+		echo $i...
+		$i
+	}

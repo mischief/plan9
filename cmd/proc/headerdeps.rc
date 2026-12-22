@@ -1,0 +1,4 @@
+#!/bin/rc
+
+echo *.c | tr ' ' '
+' | xargs -n1 -p1 cpp -I ../basic -I ../core -M -M

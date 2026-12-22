@@ -1,0 +1,18 @@
+</$objtype/mkfile
+
+<../mkfile.inc
+
+DIRS=\
+	basic\
+	core\
+	proc\
+	procctl
+
+none:VQ:
+	echo mk all, install, clean, nuke, test
+
+all install clean nuke test:VQ:
+	for(i in $DIRS) @{
+		cd $i
+		mk $target
+	}

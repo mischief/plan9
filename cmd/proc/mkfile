@@ -1,0 +1,11 @@
+</$objtype/mkfile
+<mkfile.inc
+
+none:VQ:
+	echo mk all, install, clean, nuke, test
+
+all install clean nuke test:VQ:
+	date
+	cd src
+	mk $target
+	date
