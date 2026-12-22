@@ -1,0 +1,14 @@
+</$objtype/mkfile
+
+LIB=liblog.$O.a
+OFILES=log.$O
+
+CLEANFILES=$O.log_test
+
+</sys/src/cmd/mklib
+
+CFLAGS=$CFLAGS -I../libblock
+
+test: log_test.$O $LIB ../libblock/libblock.$O.a
+	$LD -o $O.log_test $prereq
+	./6.log_test

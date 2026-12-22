@@ -1,0 +1,14 @@
+</$objtype/mkfile
+
+LIB=libfs.$O.a
+OFILES=\
+	fs.$O\
+	super.$O\
+
+</sys/src/cmd/mklib
+
+CFLAGS=$CFLAGS -I../libblock
+
+test: fs_test.$O $LIB ../libblock/libblock.$O.a
+	$LD -o $O.fs_test $prereq
+	./6.fs_test

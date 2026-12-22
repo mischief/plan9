@@ -1,0 +1,11 @@
+</$objtype/mkfile
+
+LIB=libblock.$O.a
+OFILES=block.$O
+CLEANFILES=$O.block_test
+
+</sys/src/cmd/mklib
+
+test: block_test.$O $LIB
+	$LD -o $O.block_test $prereq
+	./6.block_test
