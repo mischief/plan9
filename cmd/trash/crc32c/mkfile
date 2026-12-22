@@ -1,0 +1,7 @@
+</$objtype/mkfile
+
+OFILES=crc32.$O\
+	crc32c.$O
+TARG=crc32
+
+</sys/src/cmd/mkone
