@@ -1,0 +1,14 @@
+</$objtype/mkfile
+
+P=acme
+
+LIB=lib$P.$O.a
+OFILES=\
+	acme.$O\
+	webfs.$O\
+	json.$O\
+	misc.$O\
+	rsa.$O\
+	factotum.$O
+
+<./mkfile.lib
