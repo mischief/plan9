@@ -121,6 +121,26 @@ benchcurve25519(B *b)
 	}
 }
 
+#define ONE_S 1000000000LL
+
+static struct {
+	char *name;
+	void (*fn)(B*);
+	int keybytes;
+	vlong time;
+} tests[] = {
+	{"aes-cbc-128", benchaescbc, 16, ONE_S},
+	{"aes-cbc-192", benchaescbc, 24, ONE_S},
+	{"aes-cbc-256", benchaescbc, 32, ONE_S},
+	{"blowfish-cbc-128", benchbfcbc, 16, ONE_S},
+	{"blowfish-cbc-192", benchbfcbc, 24, ONE_S},
+	{"blowfish-cbc-256", benchbfcbc, 32, ONE_S},
+	{"rsagen-2048", benchrsagen2048, 0, ONE_S * 10},
+	{"dsagen", benchdsagen, 0, ONE_S},
+	{"ecgen", benchecgen, 0, ONE_S},
+	{"curve25519", benchcurve25519, 0, ONE_S},
+};
+
 void
 main(int argc, char *argv[])
 {
@@ -131,27 +151,13 @@ main(int argc, char *argv[])
 
 	benchinit();
 
-	keybytes = 16;
-	bench("aes-cbc 16", benchaescbc);
-	keybytes = 24;
-	bench("aes-cbc 24", benchaescbc);
-	keybytes = 32;
-	bench("aes-cbc 32", benchaescbc);
-
-	keybytes = 16;
-	bench("blowfish-cbc 16", benchbfcbc);
-	keybytes = 24;
-	bench("blowfish-cbc 24", benchbfcbc);
-	keybytes = 32;
-	bench("blowfish-cbc 32", benchbfcbc);
-
-	bench("rsagen 2048", benchrsagen2048);
-
-	bench("dsagen", benchdsagen);
-
-	bench("ecgen", benchecgen);
-
-	bench("curve25519", benchcurve25519);
+	for(i = 0; i < nelem(tests); i++){
+		if(argv[0] != nil && strncmp(argv[0], tests[i].name, strlen(argv[0])) != 0)
+			continue;
+		keybytes = tests[i].keybytes;
+		BENCHTIME = tests[i].time;
+		bench(tests[i].name, tests[i].fn);
+	}
 
 	exits(nil);
 }

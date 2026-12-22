@@ -42,6 +42,12 @@ void bench(char *name, BFn);
 void benchitems(BItem[], int);
 
 /*
+ * nanoseconds to execute test. the default is 1 second.
+ * increase this if your test runs longer than 1 second.
+ */
+extern vlong BENCHTIME;
+
+/*
  * functions callable inside benchmarks
  */
 

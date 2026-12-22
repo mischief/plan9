@@ -2,7 +2,7 @@
 #include <libc.h>
 #include <bench.h>
 
-#define BENCHTIME (1000000000)	/* 1s in ns */
+vlong BENCHTIME;
 
 uvlong boverhead;
 
@@ -30,6 +30,8 @@ benchrunn(B *b, int n)
 {
 	b->N = n;
 
+	alarm(60000);
+
 	// reset
 	benchreset(b);
 
@@ -39,6 +41,8 @@ benchrunn(B *b, int n)
 	cycles(&b->ecycles);
 	b->ns += nsec() - b->start;
 	b->bcycles += b->ecycles - b->scycles - boverhead;
+
+	alarm(0);
 }
 
 static vlong
@@ -151,7 +155,7 @@ benchres(BResult *res)
 	}
 
 	snprint(nsop, sizeof(nsop), "%10lld    ns/op", nsperop);
-	snprint(cyop, sizeof(cyop), "%10ulld    cy/op", cyperop);
+	snprint(cyop, sizeof(cyop), "%11ulld    cy/op", cyperop);
 
 	if(res->N > 0 && nsperop < 100) {
 		if(nsperop < 10)
@@ -162,9 +166,9 @@ benchres(BResult *res)
 
 	if(res->N > 0 && cyperop < 100) {
 		if(cyperop < 10)
-			snprint(cyop, sizeof(cyop), "%13.2f cy/op", (double)res->cycles / (double)res->N);
+			snprint(cyop, sizeof(cyop), "%14.2f cy/op", (double)res->cycles / (double)res->N);
 		else
-			snprint(cyop, sizeof(cyop), "%12.1f  cy/op", (double)res->cycles / (double)res->N);
+			snprint(cyop, sizeof(cyop), "%13.1f  cy/op", (double)res->cycles / (double)res->N);
 	}
 
 	print("%10d N\t%s\t%s", res->N, nsop, cyop);
@@ -189,6 +193,10 @@ benchinit(void)
 {
 	int at;
 	uvlong a, b;
+
+	/* default to 1s in ns */
+	if(BENCHTIME == 0)
+		BENCHTIME = 1000000000LL;
 
 	/* figure out cycles overhead */
 	boverhead = -1;
@@ -215,7 +223,7 @@ bench(char *name, BFn fn)
 	b.item.name = name;
 	b.item.fn = fn;
 
-	print("%16s\t", name);
+	print("%18s\t", name);
 	res = benchrun(&b);
 
 	benchres(&res);
