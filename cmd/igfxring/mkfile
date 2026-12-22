@@ -1,0 +1,7 @@
+</$objtype/mkfile
+
+TARG=igfxring
+OFILES=io.$O ring.$O debug.$O pci.$O
+HFILES=ring.h reg.h pci.h fns.h
+
+</sys/src/cmd/mkone
