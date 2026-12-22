@@ -1,0 +1,7 @@
+</$objtype/mkfile
+
+TARG=openssh2rsa
+OFILES=main.$O
+BIN=/$objtype/bin/auth
+
+</sys/src/cmd/mkone
