@@ -1,0 +1,14 @@
+</$objtype/mkfile
+
+TARG=voip
+OFILES=alloc.$O audio.$O client.$O main.$O timer.$O
+HFILES=dat.h fns.h
+BIN=/$objtype/bin
+
+</sys/src/cmd/mkone
+
+uninstall:V:
+	rm -f $BIN/$TARG
+
+sync:V:
+	rcpu -h contrib.9front.org -u mischief -c dircp /mnt/term/`{pwd} /usr/mischief/contrib/sys/src/cmd/voip
