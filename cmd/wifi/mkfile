@@ -1,0 +1,6 @@
+</$objtype/mkfile
+
+TARG=wifi
+OFILES=main.$O
+
+</sys/src/cmd/mkone
