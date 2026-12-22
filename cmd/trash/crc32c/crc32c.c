@@ -1,16 +1,16 @@
 #include <u.h>
 #include <libc.h>
-#include <flate.h>
-#include <bench.h>
+#include "crc32c.h"
 
 extern u64int crc32q(u64int, uchar*);
 extern u64int crc32b(u64int, uchar*);
 
-u64int
+/* needs a cpu with sse4.2 */
+u32int
 crc32c(uchar *buf, long len)
 {
 	int q = len / 8, r = len % 8;
-	u64int crc = ~0ULL;
+	u64int crc = 0xFFFFFFFFULL;
 
 	while(q--){
 		crc = crc32q(crc, buf);
@@ -24,7 +24,7 @@ crc32c(uchar *buf, long len)
 		}
 	}
 
-	return crc;
+	return ~crc;
 }
 
 static const u32int crc32c_table[256] = {
@@ -94,82 +94,13 @@ static const u32int crc32c_table[256] = {
 	0xBE2DA0A5L, 0x4C4623A6L, 0x5F16D052L, 0xAD7D5351L
 };
 
-u32int crc32c_sw(unsigned char *data, unsigned long length)
+u32int
+crc32c_sw(uchar *data, ulong length)
 {
 	u32int crc = ~0;
 
 	while (length--)
 		crc = crc32c_table[(crc ^ *data++) & 0xFFL] ^ (crc >> 8);
 
-	return crc;
-}
-void
-usage(void)
-{
-	fprint(2, "usage: %s\n", argv0);
-	exits("usage");
-}
-
-uchar buf[1024];
-ulong *tab;
-
-void
-crc32c_flate_1024(B *b)
-{
-	int i;
-	ulong crc = ~0ULL;
-
-	for(i = 0; i < b->N; i++){
-		crc = blockcrc(tab, crc, buf, sizeof(buf));
-	}
-
-	USED(crc);
-}
-
-void
-crc32c_sw_1024(B *b)
-{
-	int i;
-	u64int crc = ~0ULL;
-
-	for(i = 0; i < b->N; i++){
-		crc = crc32c_sw(buf, sizeof(buf));
-	}
-
-	USED(crc);
-}
-
-void
-crc32c_1024(B *b)
-{
-	int i;
-	u64int crc = ~0ULL;
-
-	for(i = 0; i < b->N; i++){
-		crc = crc32c(buf, sizeof(buf));
-	}
-
-	USED(crc);
-}
-
-void
-main(int argc, char *argv[])
-{
-	ARGBEGIN{
-	default:
-		usage();
-	}ARGEND
-
-	tab = mkcrctab(0x82F63B78);
-
-	benchinit();
-
-	memset(buf, 0x9, sizeof(buf));
-
-	bench("crc32c_flate(1024)", crc32c_flate_1024);
-	bench("crc32c_sw(1024)", crc32c_sw_1024);
-	bench("crc32c(1024)", crc32c_1024);
-
-
-	exits(nil);
+	return ~crc;
 }

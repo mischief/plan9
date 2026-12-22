@@ -1,7 +1,12 @@
 </$objtype/mkfile
 
 OFILES=crc32.$O\
-	crc32c.$O
+	crc32c.$O\
+	bench.$O
+HFILES=crc32c.h
 TARG=crc32
 
 </sys/src/cmd/mkone
+
+$O.crc32c_test:	crc32c_test.$O crc32.$O crc32c.$O
+	$LD $LDFLAGS -o $target $prereq
