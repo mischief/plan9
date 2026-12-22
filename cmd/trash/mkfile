@@ -1,0 +1,6 @@
+</$objtype/mkfile
+
+CFILES=`{ls *.c}
+TARG=${CFILES:%.c=%}
+
+</sys/src/cmd/mkmany
