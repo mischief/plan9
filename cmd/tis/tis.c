@@ -112,6 +112,7 @@ tis_op(uchar o, Reg a, Reg b)
 {
 	Op op;
 
+	memset(&op, 0, sizeof(op));
 	op.ins = o;
 	op.a = a;
 	op.b = b;
